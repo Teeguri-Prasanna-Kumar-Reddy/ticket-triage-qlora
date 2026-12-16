@@ -1,0 +1,6 @@
+{
+  "run_name": "base_few_shot",
+  "status": "blocked",
+  "reason": "No NVIDIA GPU was detected and PyTorch is not installed; inference was not run.",
+  "metrics": null
+}

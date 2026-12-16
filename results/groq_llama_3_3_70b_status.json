@@ -1,0 +1,13 @@
+{
+  "run_name": "groq_llama_3_3_70b",
+  "model": "llama-3.3-70b-versatile",
+  "status": "blocked",
+  "metrics": null,
+  "groq_api_key_present": false,
+  "reason": "Not run: Groq currently classifies this model as Enterprise, lists pricing as Contact Sales, and documents that Free/Developer access ended on 2026-08-16. The project forbids paid API usage.",
+  "source_urls": [
+    "https://console.groq.com/docs/model/llama-3.3-70b-versatile",
+    "https://console.groq.com/docs/deprecations",
+    "https://console.groq.com/docs/rate-limits"
+  ]
+}

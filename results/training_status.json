@@ -1,0 +1,8 @@
+{
+  "status": "blocked",
+  "reason": "QLoRA requires a CUDA GPU; no NVIDIA GPU was detected.",
+  "model": null,
+  "train_examples": null,
+  "eval_examples": null,
+  "metrics": null
+}

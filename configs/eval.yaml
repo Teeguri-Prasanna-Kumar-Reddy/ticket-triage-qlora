@@ -1,0 +1,6 @@
+seed: 42
+test_subset_size: 300
+max_new_tokens: 64
+request_timeout_seconds: 45
+few_shot_examples: 5
+

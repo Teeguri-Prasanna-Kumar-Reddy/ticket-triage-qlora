@@ -1,0 +1,30 @@
+# Python 3.11/3.12; install on Linux for CUDA QLoRA training.
+torch==2.6.0
+transformers==4.49.0
+datasets==3.3.2
+peft==0.14.0
+trl==0.15.2
+bitsandbytes==0.45.3
+accelerate==1.4.0
+sentencepiece==0.2.0
+tensorboard==2.19.0
+
+# Data preparation and evaluation
+pandas==2.2.3
+pyarrow==19.0.1
+scikit-learn==1.6.1
+langid==1.1.6
+PyYAML==6.0.2
+matplotlib==3.10.1
+seaborn==0.13.2
+
+# API, tests, and lint
+fastapi==0.115.11
+uvicorn[standard]==0.34.0
+pydantic==2.10.6
+httpx==0.28.1
+pytest==8.3.5
+ruff==0.11.0
+requests==2.32.3
+psutil==7.0.0
+

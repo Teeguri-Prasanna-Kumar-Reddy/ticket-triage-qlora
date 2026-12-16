@@ -1,0 +1,59 @@
+seed: 42
+dataset:
+  id: tasksource/it-support-tickets
+  revision: e0bbdcb96c84feaa394aaae9c48f8ba4b818451b
+  license: cc-by-4.0
+  class_names:
+    - Active Directory
+    - Computer-Services
+    - EOL
+    - Fileservice
+    - O365
+    - Software
+    - Support general
+  active_categories:
+    - Active Directory
+    - Computer-Services
+    - Fileservice
+    - O365
+    - Software
+    - Support general
+  english_only: true
+  minimum_text_chars: 8
+  minimum_class_count: 20
+  max_train_examples: 2000
+  sample_size: 50
+splits:
+  train: 0.8
+  validation: 0.1
+  test: 0.1
+training:
+  model_name_or_path: Qwen/Qwen2.5-3B-Instruct
+  fallback_model_name_or_path: meta-llama/Llama-3.2-3B-Instruct
+  output_dir: models/qlora-output
+  adapter_dir: models/adapter-best
+  max_train_examples: 2000
+  max_seq_length: 512
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 16
+  num_train_epochs: 2
+  learning_rate: 0.0002
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.03
+  fp16: true
+  bf16: false
+  gradient_checkpointing: true
+  save_steps: 25
+  eval_steps: 25
+  logging_steps: 5
+  save_total_limit: 3
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  quantization:
+    load_in_4bit: true
+    quant_type: nf4
+    double_quant: true
+    compute_dtype: float16
+

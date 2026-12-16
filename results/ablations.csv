@@ -1,0 +1,7 @@
+axis,value,run_name,actual_train_examples,lora_rank,status,macro_f1
+rank,4,rank_4,844,4,blocked,
+rank,16,rank_16,844,16,blocked,
+rank,64,rank_64,844,64,blocked,
+training_size,500,train_size_500,500,16,blocked,
+training_size,2000,train_size_2000,844,16,blocked,
+training_size,full,train_size_full,844,16,blocked,

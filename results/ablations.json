@@ -1,0 +1,64 @@
+{
+  "status": "blocked",
+  "reason": "No NVIDIA GPU was detected; QLoRA ablations were not run.",
+  "seed": 42,
+  "same_test_subset": true,
+  "runs": [
+    {
+      "run_name": "rank_4",
+      "axis": "rank",
+      "value": 4,
+      "rank": 4,
+      "size": 844,
+      "status": "blocked",
+      "macro_f1": null
+    },
+    {
+      "run_name": "rank_16",
+      "axis": "rank",
+      "value": 16,
+      "rank": 16,
+      "size": 844,
+      "status": "blocked",
+      "macro_f1": null
+    },
+    {
+      "run_name": "rank_64",
+      "axis": "rank",
+      "value": 64,
+      "rank": 64,
+      "size": 844,
+      "status": "blocked",
+      "macro_f1": null
+    },
+    {
+      "run_name": "train_size_500",
+      "axis": "training_size",
+      "value": 500,
+      "rank": 16,
+      "size": 500,
+      "status": "blocked",
+      "macro_f1": null
+    },
+    {
+      "run_name": "train_size_2000",
+      "axis": "training_size",
+      "value": 2000,
+      "rank": 16,
+      "size": 844,
+      "status": "blocked",
+      "macro_f1": null
+    },
+    {
+      "run_name": "train_size_full",
+      "axis": "training_size",
+      "value": "full",
+      "rank": 16,
+      "size": 844,
+      "alias_of": "rank_16",
+      "status": "blocked",
+      "macro_f1": null
+    }
+  ],
+  "training_size_note": "The 2,000-requested-example condition is capped by the available training split; the full-subset row aliases that same actual-size run."
+}
