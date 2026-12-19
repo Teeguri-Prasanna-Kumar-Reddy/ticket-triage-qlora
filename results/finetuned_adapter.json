@@ -1,0 +1,171 @@
+{
+  "run_name": "finetuned_adapter",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "sample_count": 106,
+  "accuracy": 0.6981132075471698,
+  "macro_f1": 0.6633717883717885,
+  "weighted_f1": 0.7007542573580311,
+  "invalid_output_count": 0,
+  "invalid_output_rate": 0.0,
+  "latency_seconds_per_example": {
+    "p50": 1.1475263540000924,
+    "p95": 1.3375125850000131,
+    "mean": 1.1768711660377487,
+    "measured_count": 106
+  },
+  "per_class": {
+    "Active Directory": {
+      "precision": 0.3333333333333333,
+      "recall": 0.3333333333333333,
+      "f1": 0.3333333333333333,
+      "support": 9
+    },
+    "Computer-Services": {
+      "precision": 0.625,
+      "recall": 1.0,
+      "f1": 0.7692307692307693,
+      "support": 5
+    },
+    "Fileservice": {
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "f1": 0.9090909090909091,
+      "support": 24
+    },
+    "O365": {
+      "precision": 0.5652173913043478,
+      "recall": 0.9285714285714286,
+      "f1": 0.7027027027027027,
+      "support": 14
+    },
+    "Software": {
+      "precision": 0.5714285714285714,
+      "recall": 0.5714285714285714,
+      "f1": 0.5714285714285714,
+      "support": 14
+    },
+    "Support general": {
+      "precision": 0.78125,
+      "recall": 0.625,
+      "f1": 0.6944444444444444,
+      "support": 40
+    }
+  },
+  "confusion_matrix_labels": [
+    "Active Directory",
+    "Computer-Services",
+    "Fileservice",
+    "O365",
+    "Software",
+    "Support general",
+    "__INVALID__"
+  ],
+  "confusion_matrix": [
+    [
+      3,
+      1,
+      0,
+      2,
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      13,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      2,
+      8,
+      2,
+      0
+    ],
+    [
+      4,
+      0,
+      0,
+      6,
+      5,
+      25,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "parse_errors": {},
+  "failure_cases": [
+    {
+      "row_id": "14844be77c682d3905ed35b3444474c5310e069b9293d2ff404636371aefde83",
+      "text": "Basis User - [TICKET ID] - [NAME] ([COMPANY]. [LOCATION])Service Request: Basis User Create Windows account for internal user [NAME] ([COMPANY]. [LOCATION]) Firstname: [NAME] Lastname: [NAME] Cost Center: 75090 Company: [COMPANY] SE Department: [SERVER]-[ADDRESS] ZIP: [ADDRESS] City: [ADDRESS] Country: Germany Office: Important: Please set the EA10 to the following value: 12715 (leave blank. when empty) Please create Exchange and Skype account. The user needs at least the following access permissions: (RW) H:/%username% (RO) J:/Auftrag (RW) J:/Info (RW) J:/Transfer (RO) J:/Vorlagen Access to [COMPANY] intranet Access to [SOFTWARE] ([SERVER]) Requestor: [NAME] ([COMPANY]. [LOCATION]) Desired date: Oct 17 2018 12:00AM Additional information:",
+      "true_category": "Active Directory",
+      "predicted_category": "Support general",
+      "parse_error": null,
+      "raw_output": "{\"category\":\"Support general\",\"priority\":null}"
+    },
+    {
+      "row_id": "4175ce585a3365c77fa063286c982f390974e901221894e2f0f10943b4c8f533",
+      "text": "[TICKET ID] - A Support Ticket was forwarded to your role - Leaving Employee - [TICKET ID] - [NAME] ([COMPANY]. [LOCATION])",
+      "true_category": "Support general",
+      "predicted_category": "Active Directory",
+      "parse_error": null,
+      "raw_output": "{\"category\":\"Active Directory\",\"priority\":null}"
+    },
+    {
+      "row_id": "d71291956d57a1046b84e233ccd9be21ad3cd49492c5816787bf36fb40f05ad8",
+      "text": "[TICKET ID] - A Support Ticket was forwarded to your role - Basis User - [USERNAME] - [NAME] ([COMPANY]. [LOCATION])",
+      "true_category": "Support general",
+      "predicted_category": "Active Directory",
+      "parse_error": null,
+      "raw_output": "{\"category\":\"Active Directory\",\"priority\":null}"
+    },
+    {
+      "row_id": "e6bb905d4173902eba971da4f2102277c8f9d2cb1bccbca67e3eb8b77a02d431",
+      "text": "[NAME] PC locked out[NAME] has been traveling for yield trial harvest. He will be in [NAME] the 5th. 7 am local. Please call him to reset his account? [PHONE] or [NAME] extension [PHONE]",
+      "true_category": "Software",
+      "predicted_category": "Support general",
+      "parse_error": null,
+      "raw_output": "{\"category\":\"Support general\",\"priority\":null}"
+    },
+    {
+      "row_id": "64f17420504c1c496da46df113b7a70bd0b6d8cc14188c216530fe4507850c00",
+      "text": "Blocked Website by ProxyPlease allow this site. It is used for the installation of Whitesmoke English editor. [NAME] received a new laptop and needs Whitesmoke installed Attached is the correspondence with [NAME] when this was installed on [NAME]s previous computer Client-IP: [IP_ADDRESS] Proxy Hostname: [SERVER].[COMPANY]up.ads.dir Date (local server time): 2018-07-18 14:31:03 URL: [URL] [LOCATION]Categories: Malicious Sites. Software/Hardware Reputation: High Risk Media Type: [LOCATION]was blocked due to a[LOCATION]Reputation and Categorization lookup result: true [LOCATION]was blocked due to a dynamic content classification result: false [COMPANY] GATEWAY RESE[LOCATION] CENTER. LLC. [LOCATION]Park at The Danforth Plant Science Center [ADDRESS]. [ADDRESS] Managing Director: [NAME] Company Headquarters: [ADDRESS] [URL]",
+      "true_category": "Support general",
+      "predicted_category": "Software",
+      "parse_error": null,
+      "raw_output": "{\"category\":\"Software\",\"priority\":null}"
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "run_name": "base_zero_shot",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "sample_count": 106,
+  "accuracy": 0.44339622641509435,
+  "macro_f1": 0.4000908813408814,
+  "weighted_f1": 0.4859377257962163,
+  "invalid_output_count": 16,
+  "invalid_output_rate": 0.1509433962264151,
+  "latency_seconds_per_example": {
+    "p50": 0.9694710709999299,
+    "p95": 1.1783455830000094,
+    "mean": 0.9563718152169848,
+    "measured_count": 106
+  },
+  "per_class": {
+    "Active Directory": {
+      "precision": 0.25,
+      "recall": 0.1111111111111111,
+      "f1": 0.15384615384615385,
+      "support": 9
+    },
+    "Computer-Services": {
+      "precision": 0.1875,
+      "recall": 0.6,
+      "f1": 0.2857142857142857,
+      "support": 5
+    },
+    "Fileservice": {
+      "precision": 0.95,
+      "recall": 0.7916666666666666,
+      "f1": 0.8636363636363636,
+      "support": 24
+    },
+    "O365": {
+      "precision": 0.5,
+      "recall": 0.21428571428571427,
+      "f1": 0.3,
+      "support": 14
+    },
+    "Software": {
+      "precision": 0.2777777777777778,
+      "recall": 0.35714285714285715,
+      "f1": 0.3125,
+      "support": 14
+    },
+    "Support general": {
+      "precision": 0.6153846153846154,
+      "recall": 0.4,
+      "f1": 0.48484848484848486,
+      "support": 40
+    }
+  },
+  "confusion_matrix_labels": [
+    "Active Directory",
+    "Computer-Services",
+    "Fileservice",
+    "O365",
+    "Software",
+    "Support general",
+    "__INVALID__"
+  ],
+  "confusion_matrix": [
+    [
+      1,
+      2,
+      1,
+      0,
+      0,
+      4,
+      1
+    ],
+    [
+      0,
+      3,
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      2,
+      19,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      3,
+      7,
+      1,
+      3
+    ],
+    [
+      0,
+      3,
+      0,
+      0,
+      5,
+      3,
+      3
+    ],
+    [
+      2,
+      6,
+      0,
+      3,
+      6,
+      16,
+      7
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "parse_errors": {
+    "invalid_schema": 15,
+    "unknown_category": 1
+  },
+  "failure_cases": [
+    {
+      "row_id": "14844be77c682d3905ed35b3444474c5310e069b9293d2ff404636371aefde83",
+      "text": "Basis User - [TICKET ID] - [NAME] ([COMPANY]. [LOCATION])Service Request: Basis User Create Windows account for internal user [NAME] ([COMPANY]. [LOCATION]) Firstname: [NAME] Lastname: [NAME] Cost Center: 75090 Company: [COMPANY] SE Department: [SERVER]-[ADDRESS] ZIP: [ADDRESS] City: [ADDRESS] Country: Germany Office: Important: Please set the EA10 to the following value: 12715 (leave blank. when empty) Please create Exchange and Skype account. The user needs at least the following access permissions: (RW) H:/%username% (RO) J:/Auftrag (RW) J:/Info (RW) J:/Transfer (RO) J:/Vorlagen Access to [COMPANY] intranet Access to [SOFTWARE] ([SERVER]) Requestor: [NAME] ([COMPANY]. [LOCATION]) Desired date: Oct 17 2018 12:00AM Additional information:",
+      "true_category": "Active Directory",
+      "predicted_category": "Computer-Services",
+      "parse_error": null,
+      "raw_output": "{\n  \"category\": \"Computer-Services\",\n  \"priority\": null\n}"
+    },
+    {
+      "row_id": "72772020c027e208ef9b5842be2dde8845f49fbc4078222eb8c6a235806e1f21",
+      "text": "[TICKET ID] - A Support Ticket was forwarded to your role - Initiated by [COMPANY][LOCATION]- Vulnerable Teamviewer on [SERVER]",
+      "true_category": "Support general",
+      "predicted_category": "Computer-Services",
+      "parse_error": null,
+      "raw_output": "{\n  \"category\": \"Computer-Services\",\n  \"priority\": null\n}"
+    },
+    {
+      "row_id": "1e7a36f0dceec03c4cf709de39cdfe3e32d411813cf769baa8644c0d25261c09",
+      "text": "DNS removal - [SERVER]4 & [SERVER]5Hi. Could you please remove the following[LOCATION]records and any subsequent records (e.g. PTR): - [SERVER]4.[COMPANY]up.ads.dir - [SERVER]5.[COMPANY]up.ads.dir Please do not go through [COMPANY] when this is done. I can validate this myself. Thank you in advance. [NAME]",
+      "true_category": "Support general",
+      "predicted_category": null,
+      "parse_error": "invalid_schema",
+      "raw_output": "{\n  \"category\": \"Active Directory\"\n}"
+    },
+    {
+      "row_id": "dc7a8c7be358cd8e738917e5430be62aa02cd93666bf8279cc9a2fc5a6922341",
+      "text": "[TICKET ID] - A Support Ticket was forwarded to your role - check_mk SD Hostalarm: (nsc-magalhaes) [COMPANY] LS Site2Site[LOCATION]- UP -> DOWN",
+      "true_category": "Support general",
+      "predicted_category": null,
+      "parse_error": "invalid_schema",
+      "raw_output": "{\n  \"category\": \"Network-Services\"\n}"
+    },
+    {
+      "row_id": "e6bb905d4173902eba971da4f2102277c8f9d2cb1bccbca67e3eb8b77a02d431",
+      "text": "[NAME] PC locked out[NAME] has been traveling for yield trial harvest. He will be in [NAME] the 5th. 7 am local. Please call him to reset his account? [PHONE] or [NAME] extension [PHONE]",
+      "true_category": "Software",
+      "predicted_category": null,
+      "parse_error": "invalid_schema",
+      "raw_output": "{\n  \"category\": \"Support general\"\n}"
+    }
+  ]
+}

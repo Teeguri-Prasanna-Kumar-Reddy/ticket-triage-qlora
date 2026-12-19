@@ -1,2 +1,2 @@
 status,model_path,model_size_bytes,cpu_model,threads,iterations,warmup,p50_ms,p95_ms,throughput_requests_per_second,peak_ram_mb,reason
-blocked,D:\IT-Ticket triage\ticket-triage-qlora\models\finetuned-q4_k_m.gguf,,11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz,8,30,3,,,,,GGUF model file not found: D:\IT-Ticket triage\ticket-triage-qlora\models\finetuned-q4_k_m.gguf
+completed,models/finetuned-q4_k_m.gguf,1929449664,Intel(R) Xeon(R) CPU @ 2.00GHz,4,30,3,1240.0278509999225,1297.7995837999288,0.8012898107594186,3212.69921875,

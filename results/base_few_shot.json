@@ -1,0 +1,173 @@
+{
+  "run_name": "base_few_shot",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "sample_count": 106,
+  "accuracy": 0.3867924528301887,
+  "macro_f1": 0.37890282020716803,
+  "weighted_f1": 0.3788335490960593,
+  "invalid_output_count": 3,
+  "invalid_output_rate": 0.02830188679245283,
+  "latency_seconds_per_example": {
+    "p50": 0.7259237270000085,
+    "p95": 0.812870557999986,
+    "mean": 0.7167411441320841,
+    "measured_count": 106
+  },
+  "per_class": {
+    "Active Directory": {
+      "precision": 1.0,
+      "recall": 0.1111111111111111,
+      "f1": 0.2,
+      "support": 9
+    },
+    "Computer-Services": {
+      "precision": 0.10638297872340426,
+      "recall": 1.0,
+      "f1": 0.19230769230769232,
+      "support": 5
+    },
+    "Fileservice": {
+      "precision": 0.9090909090909091,
+      "recall": 0.8333333333333334,
+      "f1": 0.8695652173913043,
+      "support": 24
+    },
+    "O365": {
+      "precision": 0.7142857142857143,
+      "recall": 0.35714285714285715,
+      "f1": 0.47619047619047616,
+      "support": 14
+    },
+    "Software": {
+      "precision": 0.36363636363636365,
+      "recall": 0.5714285714285714,
+      "f1": 0.4444444444444444,
+      "support": 14
+    },
+    "Support general": {
+      "precision": 0.5,
+      "recall": 0.05,
+      "f1": 0.09090909090909091,
+      "support": 40
+    }
+  },
+  "confusion_matrix_labels": [
+    "Active Directory",
+    "Computer-Services",
+    "Fileservice",
+    "O365",
+    "Software",
+    "Support general",
+    "__INVALID__"
+  ],
+  "confusion_matrix": [
+    [
+      1,
+      6,
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      4,
+      20,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      5,
+      6,
+      0,
+      1
+    ],
+    [
+      0,
+      5,
+      0,
+      0,
+      8,
+      1,
+      0
+    ],
+    [
+      0,
+      25,
+      1,
+      2,
+      8,
+      2,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "parse_errors": {
+    "unknown_category": 3
+  },
+  "failure_cases": [
+    {
+      "row_id": "14844be77c682d3905ed35b3444474c5310e069b9293d2ff404636371aefde83",
+      "text": "Basis User - [TICKET ID] - [NAME] ([COMPANY]. [LOCATION])Service Request: Basis User Create Windows account for internal user [NAME] ([COMPANY]. [LOCATION]) Firstname: [NAME] Lastname: [NAME] Cost Center: 75090 Company: [COMPANY] SE Department: [SERVER]-[ADDRESS] ZIP: [ADDRESS] City: [ADDRESS] Country: Germany Office: Important: Please set the EA10 to the following value: 12715 (leave blank. when empty) Please create Exchange and Skype account. The user needs at least the following access permissions: (RW) H:/%username% (RO) J:/Auftrag (RW) J:/Info (RW) J:/Transfer (RO) J:/Vorlagen Access to [COMPANY] intranet Access to [SOFTWARE] ([SERVER]) Requestor: [NAME] ([COMPANY]. [LOCATION]) Desired date: Oct 17 2018 12:00AM Additional information:",
+      "true_category": "Active Directory",
+      "predicted_category": "Computer-Services",
+      "parse_error": null,
+      "raw_output": "{\"category\":\"Computer-Services\",\"priority\":null}"
+    },
+    {
+      "row_id": "72772020c027e208ef9b5842be2dde8845f49fbc4078222eb8c6a235806e1f21",
+      "text": "[TICKET ID] - A Support Ticket was forwarded to your role - Initiated by [COMPANY][LOCATION]- Vulnerable Teamviewer on [SERVER]",
+      "true_category": "Support general",
+      "predicted_category": "Computer-Services",
+      "parse_error": null,
+      "raw_output": "{\"category\":\"Computer-Services\",\"priority\":null}"
+    },
+    {
+      "row_id": "4175ce585a3365c77fa063286c982f390974e901221894e2f0f10943b4c8f533",
+      "text": "[TICKET ID] - A Support Ticket was forwarded to your role - Leaving Employee - [TICKET ID] - [NAME] ([COMPANY]. [LOCATION])",
+      "true_category": "Support general",
+      "predicted_category": "Computer-Services",
+      "parse_error": null,
+      "raw_output": "{\"category\":\"Computer-Services\",\"priority\":null}"
+    },
+    {
+      "row_id": "1e7a36f0dceec03c4cf709de39cdfe3e32d411813cf769baa8644c0d25261c09",
+      "text": "DNS removal - [SERVER]4 & [SERVER]5Hi. Could you please remove the following[LOCATION]records and any subsequent records (e.g. PTR): - [SERVER]4.[COMPANY]up.ads.dir - [SERVER]5.[COMPANY]up.ads.dir Please do not go through [COMPANY] when this is done. I can validate this myself. Thank you in advance. [NAME]",
+      "true_category": "Support general",
+      "predicted_category": "Computer-Services",
+      "parse_error": null,
+      "raw_output": "{\"category\":\"Computer-Services\",\"priority\":null}"
+    },
+    {
+      "row_id": "d71291956d57a1046b84e233ccd9be21ad3cd49492c5816787bf36fb40f05ad8",
+      "text": "[TICKET ID] - A Support Ticket was forwarded to your role - Basis User - [USERNAME] - [NAME] ([COMPANY]. [LOCATION])",
+      "true_category": "Support general",
+      "predicted_category": "Computer-Services",
+      "parse_error": null,
+      "raw_output": "{\"category\":\"Computer-Services\",\"priority\":null}"
+    }
+  ]
+}
